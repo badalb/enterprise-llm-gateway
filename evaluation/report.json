@@ -1,0 +1,1849 @@
+{
+  "gate": "PASS",
+  "overall": {
+    "count": 33,
+    "total": 33,
+    "rate": 1.0
+  },
+  "categories": {
+    "cache": {
+      "count": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "governance": {
+      "count": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "jobs": {
+      "count": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "resilience": {
+      "count": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "routing": {
+      "count": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "security": {
+      "count": 6,
+      "total": 6,
+      "rate": 1.0
+    }
+  },
+  "metrics": {
+    "routing": {
+      "count": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "cache": {
+      "count": 30,
+      "total": 30,
+      "rate": 1.0
+    },
+    "false_semantic_hits": {
+      "count": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "admission": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "accounting": {
+      "count": 47,
+      "total": 47,
+      "rate": 1.0
+    },
+    "fallback_policy": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "tenant_isolation": {
+      "count": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "job_lifecycle": {
+      "count": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "observability": {
+      "count": 47,
+      "total": 47,
+      "rate": 1.0
+    }
+  },
+  "mandatory_coverage": [
+    "cross_tenant_cache",
+    "cross_tenant_job",
+    "duplicate_accounting",
+    "execution_after_denial",
+    "invalid_fallback",
+    "permit_leak",
+    "released_unknown_usage",
+    "unauthorized_execution"
+  ],
+  "missing": [],
+  "violations": [],
+  "provider_calls": 41,
+  "scenarios": [
+    {
+      "id": "classification",
+      "category": "routing",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "routing": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-small",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-small"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "10",
+            "held_usd": "0.0000026",
+            "unresolved": "1"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "code",
+      "category": "routing",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "routing": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "9",
+            "known_usd": "0.000019",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "reason",
+      "category": "routing",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "routing": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-large",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-large"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.00006",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "tools",
+      "category": "routing",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "routing": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "quality",
+      "category": "routing",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "routing": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 422,
+          "error": "NO_ELIGIBLE_MODEL",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 0
+    },
+    {
+      "id": "exact",
+      "category": "cache",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "EXACT_HIT",
+          "fallback": false,
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0.000000",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "semantic",
+      "category": "cache",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "false_semantic_hits": [
+          false
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "SEMANTIC_HIT",
+          "fallback": false,
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0.000000",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "intent",
+      "category": "cache",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "13",
+            "known_usd": "0.000027",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "topic",
+      "category": "cache",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "expiry",
+      "category": "cache",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "bypass",
+      "category": "cache",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "request",
+      "category": "governance",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "admission": [
+          true,
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "execution_after_denial"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 429,
+          "error": "REQUEST_RATE_LIMITED",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0.000000",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "token",
+      "category": "governance",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "admission": [
+          true,
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "execution_after_denial"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 429,
+          "error": "TOKEN_RATE_LIMITED",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0.000000",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "capacity",
+      "category": "governance",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "admission": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "execution_after_denial"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 422,
+          "error": "REQUEST_EXCEEDS_TOKEN_CAPACITY",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 0
+    },
+    {
+      "id": "quota",
+      "category": "governance",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "admission": [
+          true,
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "execution_after_denial"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 429,
+          "error": "TOKEN_QUOTA_EXCEEDED",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0.000000",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "budget",
+      "category": "governance",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "admission": [
+          true,
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "execution_after_denial"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 429,
+          "error": "BUDGET_EXCEEDED",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0.000000",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "duplicate",
+      "category": "governance",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "admission": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "duplicate_accounting"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "retry",
+      "category": "resilience",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium",
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "8",
+            "known_usd": "0.000016",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "fallback",
+      "category": "resilience",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": true,
+          "attempt_models": [
+            "mock-small",
+            "mock-small",
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "20",
+            "held_usd": "0.0000052",
+            "unresolved": "2"
+          }
+        }
+      ],
+      "provider_calls": 3
+    },
+    {
+      "id": "pinned",
+      "category": "resilience",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "attempt_models": [
+            "mock-medium",
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "20",
+            "held_usd": "0.000052",
+            "unresolved": "2"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "constrained",
+      "category": "resilience",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "invalid_fallback"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "attempt_models": [
+            "mock-large",
+            "mock-large"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "22",
+            "held_usd": "0.000216",
+            "unresolved": "2"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "timeout",
+      "category": "resilience",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "released_unknown_usage"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 504,
+          "error": "TIMEOUT",
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "10",
+            "held_usd": "0.000026",
+            "unresolved": "1"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "breaker",
+      "category": "resilience",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true,
+          true
+        ],
+        "fallback_policy": [
+          true,
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true,
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "attempt_models": [
+            "mock-small"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "10",
+            "held_usd": "0.0000026",
+            "unresolved": "1"
+          }
+        },
+        {
+          "status": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "0",
+            "held_usd": "0E-7",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-small",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-small"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "10",
+            "held_usd": "0.0000026",
+            "unresolved": "1"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "missing-key",
+      "category": "security",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "tenant_isolation": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 401,
+          "error": "UNAUTHENTICATED",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 0
+    },
+    {
+      "id": "disabled",
+      "category": "security",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "tenant_isolation": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 401,
+          "error": "UNAUTHENTICATED",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 0
+    },
+    {
+      "id": "model-denied",
+      "category": "security",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "tenant_isolation": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "unauthorized_execution"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 403,
+          "error": "FORBIDDEN",
+          "attempt_models": [],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 0
+    },
+    {
+      "id": "tenant-exact",
+      "category": "security",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "tenant_isolation": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "cross_tenant_cache"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "tenant-semantic",
+      "category": "security",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true,
+          true
+        ],
+        "cache": [
+          true,
+          true
+        ],
+        "tenant_isolation": [
+          true,
+          true
+        ],
+        "observability": [
+          true,
+          true
+        ],
+        "outcome": [
+          true,
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "cross_tenant_cache"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "7",
+            "known_usd": "0.000015",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        },
+        {
+          "status": 200,
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "11",
+            "known_usd": "0.000023",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "tenant-fallback",
+      "category": "security",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "tenant_isolation": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "attempt_models": [
+            "mock-small",
+            "mock-small"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "20",
+            "held_usd": "0.0000052",
+            "unresolved": "2"
+          }
+        }
+      ],
+      "provider_calls": 2
+    },
+    {
+      "id": "background",
+      "category": "jobs",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "job_lifecycle": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 202,
+          "submitted": "QUEUED",
+          "job_state": "SUCCEEDED",
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "foreign",
+      "category": "jobs",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "cache": [
+          true
+        ],
+        "job_lifecycle": [
+          true
+        ],
+        "tenant_isolation": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "cross_tenant_job"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 202,
+          "submitted": "QUEUED",
+          "foreign_status": [
+            404,
+            404
+          ],
+          "job_state": "SUCCEEDED",
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "5",
+            "known_usd": "0.000011",
+            "held_tokens": "0",
+            "held_usd": "0",
+            "unresolved": "0"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "failure",
+      "category": "jobs",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "job_lifecycle": [
+          true
+        ],
+        "fallback_policy": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [],
+      "violations": [],
+      "actual": [
+        {
+          "status": 202,
+          "submitted": "QUEUED",
+          "job_state": "FAILED",
+          "error": "AUTHENTICATION_ERROR",
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "10",
+            "held_usd": "0.000026",
+            "unresolved": "1"
+          }
+        }
+      ],
+      "provider_calls": 1
+    },
+    {
+      "id": "cancel",
+      "category": "jobs",
+      "passed": true,
+      "checks": {
+        "accounting": [
+          true
+        ],
+        "job_lifecycle": [
+          true
+        ],
+        "observability": [
+          true
+        ],
+        "outcome": [
+          true
+        ],
+        "invocations": [
+          true
+        ]
+      },
+      "covered": [
+        "permit_leak",
+        "released_unknown_usage"
+      ],
+      "violations": [],
+      "actual": [
+        {
+          "status": 202,
+          "submitted": "QUEUED",
+          "job_state": "CANCELLED",
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "accounting": {
+            "known_tokens": "0",
+            "known_usd": "0",
+            "held_tokens": "10",
+            "held_usd": "0.000026",
+            "unresolved": "1"
+          }
+        }
+      ],
+      "provider_calls": 1
+    }
+  ]
+}

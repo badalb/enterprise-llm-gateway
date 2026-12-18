@@ -1,0 +1,9 @@
+{
+  "request_capacity": 120,
+  "requests_per_second": 10,
+  "token_capacity": 65536,
+  "tokens_per_second": 4096,
+  "daily_tokens": 1000000,
+  "daily_budget_usd": "5.00",
+  "warning_threshold": "0.80"
+}

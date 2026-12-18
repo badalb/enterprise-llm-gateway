@@ -1,0 +1,8 @@
+{
+  "exact_enabled": true,
+  "semantic_enabled": true,
+  "ttl_seconds": 300,
+  "capacity": 128,
+  "similarity_threshold": 0.95,
+  "allowed_tasks": ["question_answering", "general"]
+}

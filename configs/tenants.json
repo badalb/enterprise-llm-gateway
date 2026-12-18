@@ -1,0 +1,94 @@
+{
+  "global_concurrency": 12,
+  "provider_concurrency": 4,
+  "acquire_timeout": 0.5,
+  "queue_capacity": 32,
+  "workers": 3,
+  "retained_results": 100,
+  "result_ttl": 300,
+  "tenants": {
+    "engineering": {
+      "enabled": true,
+      "principal": "engineering-demo",
+      "scope": "chat-and-jobs",
+      "version": "v1",
+      "models": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "providers": [
+        "mock-local",
+        "mock-openai",
+        "mock-anthropic"
+      ],
+      "concurrency": 6,
+      "exact_cache": true,
+      "semantic_cache": true,
+      "fallback": true,
+      "governance": {
+        "request_capacity": 120,
+        "requests_per_second": 10.0,
+        "token_capacity": 65536,
+        "tokens_per_second": 4096,
+        "daily_tokens": 1000000,
+        "daily_budget_usd": "5.00",
+        "warning_threshold": "0.80"
+      }
+    },
+    "customer-support": {
+      "enabled": true,
+      "principal": "customer-support-demo",
+      "scope": "chat-and-jobs",
+      "version": "v1",
+      "models": [
+        "mock-small",
+        "mock-medium"
+      ],
+      "providers": [
+        "mock-local",
+        "mock-openai"
+      ],
+      "concurrency": 3,
+      "exact_cache": true,
+      "semantic_cache": true,
+      "fallback": false,
+      "governance": {
+        "request_capacity": 60,
+        "requests_per_second": 5.0,
+        "token_capacity": 32768,
+        "tokens_per_second": 2048,
+        "daily_tokens": 300000,
+        "daily_budget_usd": "1.00",
+        "warning_threshold": "0.80"
+      }
+    },
+    "analytics": {
+      "enabled": true,
+      "principal": "analytics-demo",
+      "scope": "chat-and-jobs",
+      "version": "v1",
+      "models": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "providers": [
+        "mock-openai",
+        "mock-anthropic"
+      ],
+      "concurrency": 2,
+      "exact_cache": true,
+      "semantic_cache": false,
+      "fallback": true,
+      "governance": {
+        "request_capacity": 30,
+        "requests_per_second": 2.5,
+        "token_capacity": 32768,
+        "tokens_per_second": 2048,
+        "daily_tokens": 500000,
+        "daily_budget_usd": "3.00",
+        "warning_threshold": "0.80"
+      }
+    }
+  }
+}

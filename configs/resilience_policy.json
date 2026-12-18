@@ -1,0 +1,14 @@
+{
+  "max_attempts": 4,
+  "max_attempts_per_provider": 2,
+  "initial_backoff": 0.05,
+  "max_backoff": 0.5,
+  "attempt_timeout": 2.0,
+  "request_deadline": 5.0,
+  "retryable": ["PROVIDER_UNAVAILABLE", "RATE_LIMITED"],
+  "failure_threshold": 5,
+  "cooldown": 30.0,
+  "max_probes": 1,
+  "failure_domain": "provider",
+  "explicit_fallback": false
+}

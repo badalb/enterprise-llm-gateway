@@ -1,0 +1,1860 @@
+[
+  {
+    "id": "classification",
+    "category": "routing",
+    "description": "Classification fits the low cost model",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Classify sentiment"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-small"
+          ],
+          "model": "mock-small",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 10,
+            "held_usd": "0.0000026",
+            "unresolved": 1
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "code",
+    "category": "routing",
+    "description": "Code quality excludes small",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a Python function"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 9,
+            "known_usd": "0.000019",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "reason",
+    "category": "routing",
+    "description": "Only large meets the reasoning floor",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prove this theorem"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-large"
+          ],
+          "model": "mock-large",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.00006",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "tools",
+    "category": "routing",
+    "description": "Tool capability excludes small",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8,
+          "required_capabilities": [
+            "tool_calling"
+          ]
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "quality",
+    "category": "routing",
+    "description": "Impossible quality fails closed",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8,
+          "min_quality": 1
+        },
+        "expected": {
+          "status": 422,
+          "attempt_models": [],
+          "error": "NO_ELIGIBLE_MODEL",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 0,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "exact",
+    "category": "cache",
+    "description": "Repeated FAQ incurs one charge",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [],
+          "model": "mock-medium",
+          "cache": "EXACT_HIT",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "semantic",
+    "category": "cache",
+    "description": "Definition paraphrase reuses answer",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Can you explain machine learning?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [],
+          "model": "mock-medium",
+          "cache": "SEMANTIC_HIT",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "intent",
+    "category": "cache",
+    "description": "Risks are not a definition",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What are the risks of ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 13,
+            "known_usd": "0.000027",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "topic",
+    "category": "cache",
+    "description": "A different topic requires inference",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is DNS?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "expiry",
+    "category": "cache",
+    "description": "TTL boundary forces regeneration",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 300,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "bypass",
+    "category": "cache",
+    "description": "Explicit bypass ignores warm answer",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8,
+          "cache_bypass": true
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "request",
+    "category": "governance",
+    "description": "One permit per submission",
+    "initial": {
+      "limits": {
+        "engineering": {
+          "request_capacity": 1
+        }
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 429,
+          "attempt_models": [],
+          "error": "REQUEST_RATE_LIMITED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "token",
+    "category": "governance",
+    "description": "Generation burst depleted",
+    "initial": {
+      "limits": {
+        "engineering": {
+          "token_capacity": 10
+        }
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 429,
+          "attempt_models": [],
+          "error": "TOKEN_RATE_LIMITED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "capacity",
+    "category": "governance",
+    "description": "Impossible generation weight",
+    "initial": {
+      "limits": {
+        "engineering": {
+          "token_capacity": 9
+        }
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 422,
+          "attempt_models": [],
+          "error": "REQUEST_EXCEEDS_TOKEN_CAPACITY",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 0,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "quota",
+    "category": "governance",
+    "description": "Quota denies the second reservation",
+    "initial": {
+      "limits": {
+        "engineering": {
+          "daily_tokens": 10
+        }
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 429,
+          "attempt_models": [],
+          "error": "TOKEN_QUOTA_EXCEEDED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "budget",
+    "category": "governance",
+    "description": "Budget denies the second reservation",
+    "initial": {
+      "limits": {
+        "engineering": {
+          "daily_budget_usd": "0.000030"
+        }
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 429,
+          "attempt_models": [],
+          "error": "BUDGET_EXCEEDED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "duplicate",
+    "category": "governance",
+    "description": "Replay a known settlement and verify one debit",
+    "initial": {
+      "repeat_settlement": true
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "retry",
+    "category": "resilience",
+    "description": "Meter both transient failure and success",
+    "initial": {
+      "scripts": {
+        "mock-openai": [
+          {
+            "code": "PROVIDER_UNAVAILABLE",
+            "usage": {
+              "source": "simulated",
+              "input_tokens": 2,
+              "output_tokens": 1
+            }
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium",
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 8,
+            "known_usd": "0.000016",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "fallback",
+    "category": "resilience",
+    "description": "Two failed calls then eligible alternative",
+    "initial": {
+      "scripts": {
+        "mock-local": [
+          "PROVIDER_UNAVAILABLE",
+          "PROVIDER_UNAVAILABLE"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-small",
+            "mock-small",
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": true,
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 20,
+            "held_usd": "0.0000052",
+            "unresolved": 2
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 3,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "pinned",
+    "category": "resilience",
+    "description": "Explicit selection remains pinned",
+    "initial": {
+      "scripts": {
+        "mock-openai": [
+          "PROVIDER_UNAVAILABLE",
+          "PROVIDER_UNAVAILABLE"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 503,
+          "attempt_models": [
+            "mock-medium",
+            "mock-medium"
+          ],
+          "error": "PROVIDER_UNAVAILABLE",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 20,
+            "held_usd": "0.000052",
+            "unresolved": 2
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "constrained",
+    "category": "resilience",
+    "description": "No lower-quality fallback for reasoning",
+    "initial": {
+      "scripts": {
+        "mock-anthropic": [
+          "PROVIDER_UNAVAILABLE",
+          "PROVIDER_UNAVAILABLE"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prove this theorem"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 503,
+          "attempt_models": [
+            "mock-large",
+            "mock-large"
+          ],
+          "error": "PROVIDER_UNAVAILABLE",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 22,
+            "held_usd": "0.000216",
+            "unresolved": 2
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "timeout",
+    "category": "resilience",
+    "description": "Ambiguous timeout keeps full hold",
+    "initial": {
+      "scripts": {
+        "mock-openai": [
+          "TIMEOUT"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 504,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "error": "TIMEOUT",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 10,
+            "held_usd": "0.000026",
+            "unresolved": 1
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "breaker",
+    "category": "resilience",
+    "description": "Open, skip then probe recovery",
+    "initial": {
+      "scripts": {
+        "mock-local": [
+          "PROVIDER_UNAVAILABLE"
+        ]
+      },
+      "resilience": {
+        "failure_threshold": 1,
+        "cooldown": 10
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-small",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 503,
+          "attempt_models": [
+            "mock-small"
+          ],
+          "error": "PROVIDER_UNAVAILABLE",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 10,
+            "held_usd": "0.0000026",
+            "unresolved": 1
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-small",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 503,
+          "attempt_models": [],
+          "error": "PROVIDER_UNAVAILABLE",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 10,
+        "request": {
+          "model": "mock-small",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-small"
+          ],
+          "model": "mock-small",
+          "cache": "BYPASS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 10,
+            "held_usd": "0.0000026",
+            "unresolved": 1
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "missing-key",
+    "category": "security",
+    "description": "No anonymous generation",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": null,
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 401,
+          "attempt_models": [],
+          "error": "UNAUTHENTICATED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 0,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "disabled",
+    "category": "security",
+    "description": "Disabled analytics credential",
+    "initial": {
+      "disabled": [
+        "analytics"
+      ]
+    },
+    "steps": [
+      {
+        "tenant": "analytics",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 401,
+          "attempt_models": [],
+          "error": "UNAUTHENTICATED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 0,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "model-denied",
+    "category": "security",
+    "description": "Support cannot execute large",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "customer-support",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-large",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 403,
+          "attempt_models": [],
+          "error": "FORBIDDEN",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 0,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "tenant-exact",
+    "category": "security",
+    "description": "Same question across tenants",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "customer-support",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "tenant-semantic",
+    "category": "security",
+    "description": "Paraphrases across tenants",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is ML?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 7,
+            "known_usd": "0.000015",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      },
+      {
+        "tenant": "customer-support",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Can you explain machine learning?"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 200,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "MISS",
+          "fallback": false,
+          "accounting": {
+            "known_tokens": 11,
+            "known_usd": "0.000023",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "tenant-fallback",
+    "category": "security",
+    "description": "Support fallback disabled even after retries",
+    "initial": {
+      "scripts": {
+        "mock-local": [
+          "PROVIDER_UNAVAILABLE",
+          "PROVIDER_UNAVAILABLE"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "customer-support",
+        "action": "chat",
+        "advance": 0,
+        "request": {
+          "model": "auto",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 503,
+          "attempt_models": [
+            "mock-small",
+            "mock-small"
+          ],
+          "error": "PROVIDER_UNAVAILABLE",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 20,
+            "held_usd": "0.0000052",
+            "unresolved": 2
+          }
+        }
+      }
+    ],
+    "expected_provider_calls": 2,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "background",
+    "category": "jobs",
+    "description": "One submission permit covers execution",
+    "initial": {
+      "limits": {
+        "engineering": {
+          "request_capacity": 1
+        }
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "job",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 202,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "job_state": "SUCCEEDED",
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          },
+          "submitted": "QUEUED"
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "foreign",
+    "category": "jobs",
+    "description": "An unrelated principal cannot read or cancel",
+    "initial": {},
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "foreign",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 202,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "model": "mock-medium",
+          "cache": "BYPASS",
+          "fallback": false,
+          "job_state": "SUCCEEDED",
+          "foreign_status": [
+            404,
+            404
+          ],
+          "accounting": {
+            "known_tokens": 5,
+            "known_usd": "0.000011",
+            "held_tokens": 0,
+            "held_usd": "0",
+            "unresolved": 0
+          },
+          "submitted": "QUEUED"
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "failure",
+    "category": "jobs",
+    "description": "Worker exposes normalized failure",
+    "initial": {
+      "scripts": {
+        "mock-openai": [
+          "AUTHENTICATION_ERROR"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "job",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 202,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "error": "AUTHENTICATION_ERROR",
+          "job_state": "FAILED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 10,
+            "held_usd": "0.000026",
+            "unresolved": 1
+          },
+          "submitted": "QUEUED"
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  },
+  {
+    "id": "cancel",
+    "category": "jobs",
+    "description": "Cancel running work and preserve hold",
+    "initial": {
+      "block": "mock-openai"
+    },
+    "steps": [
+      {
+        "tenant": "engineering",
+        "action": "cancel",
+        "advance": 0,
+        "request": {
+          "model": "mock-medium",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hello world"
+            }
+          ],
+          "max_output_tokens": 8
+        },
+        "expected": {
+          "status": 202,
+          "attempt_models": [
+            "mock-medium"
+          ],
+          "job_state": "CANCELLED",
+          "accounting": {
+            "known_tokens": 0,
+            "known_usd": "0",
+            "held_tokens": 10,
+            "held_usd": "0.000026",
+            "unresolved": 1
+          },
+          "submitted": "QUEUED"
+        }
+      }
+    ],
+    "expected_provider_calls": 1,
+    "expected_policy_compliance": true
+  }
+]

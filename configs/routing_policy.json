@@ -1,0 +1,53 @@
+{
+  "version": "fictional-v1",
+  "tasks": {
+    "classification": {
+      "required_capabilities": [
+        "chat"
+      ],
+      "min_quality": 0.85,
+      "max_p95_ms": 300,
+      "max_cost_usd": "0.001"
+    },
+    "summarization": {
+      "required_capabilities": [
+        "chat"
+      ],
+      "min_quality": 0.8,
+      "max_p95_ms": 900,
+      "max_cost_usd": "0.02"
+    },
+    "question_answering": {
+      "required_capabilities": [
+        "chat"
+      ],
+      "min_quality": 0.8,
+      "max_p95_ms": 500,
+      "max_cost_usd": "0.01"
+    },
+    "code_generation": {
+      "required_capabilities": [
+        "chat"
+      ],
+      "min_quality": 0.85,
+      "max_p95_ms": 1000,
+      "max_cost_usd": "0.03"
+    },
+    "complex_reasoning": {
+      "required_capabilities": [
+        "chat"
+      ],
+      "min_quality": 0.9,
+      "max_p95_ms": 1200,
+      "max_cost_usd": "0.2"
+    },
+    "general": {
+      "required_capabilities": [
+        "chat"
+      ],
+      "min_quality": 0.8,
+      "max_p95_ms": 1000,
+      "max_cost_usd": "0.2"
+    }
+  }
+}

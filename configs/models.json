@@ -1,0 +1,69 @@
+[
+  {
+    "model": "mock-small",
+    "provider": "mock-local",
+    "enabled": true,
+    "context_window": 2048,
+    "max_output_tokens": 256,
+    "capabilities": [
+      "chat"
+    ],
+    "input_usd_per_million_tokens": 0.1,
+    "output_usd_per_million_tokens": 0.3,
+    "quality_scores": {
+      "classification": 0.91,
+      "summarization": 0.72,
+      "question_answering": 0.74,
+      "code_generation": 0.45,
+      "complex_reasoning": 0.35,
+      "general": 0.81
+    },
+    "estimated_p95_ms": 90
+  },
+  {
+    "model": "mock-medium",
+    "provider": "mock-openai",
+    "enabled": true,
+    "context_window": 8192,
+    "max_output_tokens": 1024,
+    "capabilities": [
+      "chat",
+      "temperature",
+      "tool_calling"
+    ],
+    "input_usd_per_million_tokens": 1,
+    "output_usd_per_million_tokens": 3,
+    "quality_scores": {
+      "classification": 0.95,
+      "summarization": 0.88,
+      "question_answering": 0.89,
+      "code_generation": 0.9,
+      "complex_reasoning": 0.75,
+      "general": 0.89
+    },
+    "estimated_p95_ms": 260
+  },
+  {
+    "model": "mock-large",
+    "provider": "mock-anthropic",
+    "enabled": true,
+    "context_window": 32768,
+    "max_output_tokens": 4096,
+    "capabilities": [
+      "chat",
+      "temperature",
+      "tool_calling"
+    ],
+    "input_usd_per_million_tokens": 4,
+    "output_usd_per_million_tokens": 12,
+    "quality_scores": {
+      "classification": 0.97,
+      "summarization": 0.95,
+      "question_answering": 0.96,
+      "code_generation": 0.96,
+      "complex_reasoning": 0.96,
+      "general": 0.96
+    },
+    "estimated_p95_ms": 800
+  }
+]
